@@ -7,6 +7,12 @@ Chrome'da açtığın videoları istediğin kalitede MP4 olarak indiren Mac uygu
 > The interface is in Turkish. It is a front end for [yt-dlp](https://github.com/yt-dlp/yt-dlp) and
 > [FFmpeg](https://ffmpeg.org), which you install yourself.
 
+Bir videonun üzerine gelince sağ üst köşesinde **İndir** düğmesi çıkar:
+
+<img src="docs/indir-dugmesi.png" width="520" alt="Videonun sağ üst köşesindeki İndir düğmesi">
+
+Bağlantıyı doğrudan uygulamaya da yapıştırabilirsin:
+
 ![VidKap penceresinde kalite listesi](docs/vidkap.png)
 
 ## Kurulum
@@ -106,4 +112,5 @@ edebilir. Sorumluluk kullanana aittir. VidKap kopya korumasını (DRM) aşmaz. A
 bağlantısı yoktur.
 
 Kod [MIT](LICENSE) lisanslıdır. yt-dlp, FFmpeg ve Deno pakete dahil değildir, kendi lisansları geçerlidir.
-Ekran görüntüsündeki film: *Big Buck Bunny*, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+Düğmeyi gösteren karedeki videonun hakları sahibine aittir, yalnızca örnek olarak kullanıldı.
+Uygulama penceresindeki film: *Big Buck Bunny*, © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
