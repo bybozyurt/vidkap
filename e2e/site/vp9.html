@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<title>VP9 sayfası</title>
+<body style="margin:40px;font-family:system-ui">
+<h1>VP9</h1>
+<video id="video" width="800" height="450" controls muted loop autoplay></video>
+<script type="module">
+  await (await fetch('/media/dash/manifest.mpd')).text();
+  const clip = await (await fetch('/blob/clip-vp8.webm')).blob();
+  document.getElementById('video').src = URL.createObjectURL(clip);
+</script>
+</body>
+</html>

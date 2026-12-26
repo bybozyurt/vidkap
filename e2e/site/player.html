@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<title>Oynatıcı</title>
+<body style="margin:0;background:#000">
+<video id="video" style="width:100vw;height:100vh" muted loop autoplay></video>
+<script type="module">
+  await (await fetch('/guarded/hls/master.m3u8')).text();
+  const clip = await (await fetch('/blob/clip-720.mp4')).blob();
+  document.getElementById('video').src = URL.createObjectURL(clip);
+</script>
+</body>
+</html>

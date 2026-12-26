@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<title>Akış sayfası</title>
+<body style="margin:40px;font-family:system-ui">
+<h1>Akış</h1>
+<video id="video" width="800" height="450" controls muted loop autoplay></video>
+<script type="module">
+  // What hls.js does: the page fetches the playlists itself and feeds the player from memory, so
+  // the <video> element has nothing but a blob: address. An advert is fetched first.
+  await fetch('/media/advert.mp4');
+  const area = new URLSearchParams(location.search).get('area') ?? 'media';
+  const master = await (await fetch(`/${area}/hls/master.m3u8`)).text();
+  await fetch(`/${area}/hls/${master.split('\n').find((line) => line.endsWith('.m3u8'))}`);
+  const clip = await (await fetch('/blob/clip-720.mp4')).blob();
+  document.getElementById('video').src = URL.createObjectURL(clip);
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "VidKap",
+  "description": "Açtığın videoları VidKap uygulamasıyla, istediğin kalitede MP4 olarak indirir.",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5ifhBI7oxpH3gHMbpN/hqZjaODA8BxHQbp5irtr4uS3uYnPQMGt/GVwbHa8le1mZiENRGxewxT832HoTD/wb9nRZqSsopFdakTk2BJ1wyihe09bGoGhRb5M7So6qm+vffh4S7o1JZzVI0V1Z9L9MBaeyMWCls/Q18cd8/UZrz0fDCFiUyIXnLXi45AZhgvQgwnokl97WSwvPaP5QjjMmEOTgnerUcB5jooXM6l43ANQ9xU3PjnCOk5UIazoVj8CZnhqS4wiywKB0U5P02PerNwwpp1ohAS325wV+36UOcX+MnA+cqjNpP9j2IlMkhkWgYXHYh2zCtUg5r2afO+PuNQIDAQAB",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "VidKap ile indir",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "panel.js",
+        "content.js"
+      ],
+      "all_frames": true,
+      "match_origin_as_fallback": true,
+      "run_at": "document_idle"
+    }
+  ],
+  "permissions": [
+    "nativeMessaging",
+    "webRequest",
+    "storage",
+    "cookies",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ]
+}

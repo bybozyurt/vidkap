@@ -1,0 +1,7 @@
+.build/
+dist/
+e2e/.media/
+e2e/.run/
+.DS_Store
+*.xcuserstate
+.swiftpm/
