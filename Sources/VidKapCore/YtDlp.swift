@@ -153,6 +153,8 @@ struct YtDlp: Sendable {
 
     static func format(from json: JSONObject) -> MediaFormat? {
         guard let id = json.string("format_id"), !json.bool("has_drm") else { return nil }
+        /// Some sites say -1 for what they do not know.
+        func positive(_ key: String) -> Double? { json.double(key).flatMap { $0 > 0 ? $0 : nil } }
         let format = MediaFormat(
             id: id,
             width: json.int("width"),
@@ -160,8 +162,8 @@ struct YtDlp: Sendable {
             fps: json.double("fps"),
             videoCodec: json.string("vcodec"),
             audioCodec: json.string("acodec"),
-            bytes: (json.double("filesize") ?? json.double("filesize_approx")).map { Int64($0) },
-            bitrate: json.double("tbr"),
+            bytes: (positive("filesize") ?? positive("filesize_approx")).map { Int64($0) },
+            bitrate: positive("tbr"),
             isHDR: json.string("dynamic_range").map { $0 != "SDR" } ?? false
         )
         // Preview thumbnails are listed as formats with neither picture nor sound.

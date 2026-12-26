@@ -47,6 +47,21 @@ import Testing
         #expect(qualities.first { $0.lines == 1080 }?.selector.contains(#"format_id="299""#) == true)
     }
 
+    /// Wikimedia Commons lists its playlists like this, next to the real file.
+    @Test func prefersADescribedStreamOverOneNothingIsKnownAbout() throws {
+        let json = try #require(JSONObject(Data(#"""
+        {"formats": [
+          {"format_id": "6", "height": 1080, "vcodec": "vp9", "acodec": "opus", "tbr": 3788, "filesize_approx": 300460845},
+          {"format_id": "5", "height": 1080, "vcodec": null, "acodec": null, "tbr": -1, "filesize_approx": -79319}
+        ]}
+        """#.utf8)))
+        let formats = json.objects("formats").compactMap(YtDlp.format)
+        #expect(formats[1].bytes == nil && formats[1].bitrate == nil)
+        let qualities = QualityPicker.qualities(from: formats, duration: 634, playable: h264AndHEVC)
+        #expect(qualities.map(\.estimatedBytes) == [300_460_845])
+        #expect(qualities[0].selector.contains(#"format_id="6""#))
+    }
+
     @Test func doesNotAddSoundToStreamsThatHaveIt() {
         let formats = [
             MediaFormat(id: "audio", videoCodec: "none", audioCodec: "mp4a.40.2"),

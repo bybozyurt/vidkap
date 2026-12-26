@@ -33,8 +33,10 @@ enum QualityPicker {
             let lines = lines(width: format.width, height: format.height)
             // With neither lines nor a bitrate there is nothing to tell streams apart by, so they share one row.
             let id = lines.map(String.init) ?? (format.bitrate == nil ? "original" : "stream-\(format.id)")
-            // Lower wins: a codec that plays as is, then normal over HDR colours, then yt-dlp's own order.
-            let rank = [cost(of: codec, playable: playable), format.isHDR ? 1 : 0, -position]
+            // Neither codec nor size known: often a playlist listed as if it were the video itself.
+            let isObscure = codec == .unknown && size(of: format, duration: duration) == nil
+            // Lower wins: a stream that is described at all, then a codec that plays as is, then normal over HDR colours, then yt-dlp's own order.
+            let rank = [isObscure ? 1 : 0, cost(of: codec, playable: playable), format.isHDR ? 1 : 0, -position]
             if let current = best[id], !rank.lexicographicallyPrecedes(current.rank) { continue }
 
             let separateSound = format.hasAudio ? nil : sound

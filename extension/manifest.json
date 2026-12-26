@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "VidKap",
   "description": "Açtığın videoları VidKap uygulamasıyla, istediğin kalitede MP4 olarak indirir.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minimum_chrome_version": "120",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA5ifhBI7oxpH3gHMbpN/hqZjaODA8BxHQbp5irtr4uS3uYnPQMGt/GVwbHa8le1mZiENRGxewxT832HoTD/wb9nRZqSsopFdakTk2BJ1wyihe09bGoGhRb5M7So6qm+vffh4S7o1JZzVI0V1Z9L9MBaeyMWCls/Q18cd8/UZrz0fDCFiUyIXnLXi45AZhgvQgwnokl97WSwvPaP5QjjMmEOTgnerUcB5jooXM6l43ANQ9xU3PjnCOk5UIazoVj8CZnhqS4wiywKB0U5P02PerNwwpp1ohAS325wV+36UOcX+MnA+cqjNpP9j2IlMkhkWgYXHYh2zCtUg5r2afO+PuNQIDAQAB",
   "icons": {
